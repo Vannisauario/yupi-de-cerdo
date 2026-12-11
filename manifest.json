@@ -1,0 +1,13 @@
+{
+  "name": "Yupi de Cerdo",
+  "short_name": "Yupi Cerdo",
+  "description": "Encuentra mecánicos cercanos con tu ubicación autorizada.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8f3",
+  "theme_color": "#f45b86",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

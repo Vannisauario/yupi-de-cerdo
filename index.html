@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f45b86">
+<title>Yupi de Cerdo</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--pink:#f45b86;--dark:#24212a;--cream:#fff8f3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--dark)}
+header{background:linear-gradient(135deg,#ff8cac,#f45b86);color:white;padding:28px 20px 34px;text-align:center;border-radius:0 0 28px 28px}
+.logo{font-size:64px;line-height:1}h1{margin:8px 0 5px;font-size:30px}header p{margin:0;opacity:.95}
+main{max-width:520px;margin:auto;padding:18px}
+.card{background:white;border-radius:20px;padding:20px;box-shadow:0 5px 20px #3322220c;margin:14px 0}
+h2{font-size:19px;margin:0 0 10px}
+button,a.button{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;margin-top:12px}
+.primary{background:var(--pink);color:white}.secondary{background:#fff0f5;color:#b62f5a}
+#status{font-size:14px;line-height:1.5;color:#625a62;margin-top:12px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feature{background:#fff0f5;border-radius:14px;padding:12px;text-align:center;font-size:14px}
+footer{text-align:center;font-size:12px;color:#817781;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="logo" aria-hidden="true">🐷🔧</div><h1>Yupi de Cerdo</h1><p>¡Tu ayuda mecánica más cercana!</p></header>
+<main>
+<section class="card">
+<h2>📍 Encuentra un mecánico cerca</h2>
+<p>Permite el acceso a tu ubicación y te mostraremos mecánicos cercanos en Google Maps.</p>
+<button class="primary" id="find">Buscar mecánicos cercanos</button>
+<div id="status" role="status">Tu ubicación solo se usa al tocar el botón. El navegador te pedirá permiso.</div>
+<a class="button secondary" id="maps" href="https://www.google.com/maps/search/mec%C3%A1nico+cerca+de+m%C3%AD/" target="_blank" rel="noopener">Buscar sin compartir ubicación</a>
+</section>
+<section class="card">
+<h2>🛠️ ¿Qué necesitas?</h2>
+<div class="features">
+<div class="feature">🚗 Reparación general</div><div class="feature">🔋 Batería</div>
+<div class="feature">🛞 Cambio de llanta</div><div class="feature">🚨 Grúa / auxilio</div>
+</div>
+<p style="font-size:13px;color:#746b74;margin-bottom:0">Al abrir Maps podrás ver negocios, reseñas, horarios y, cuando esté disponible, tocar “Llamar”.</p>
+</section>
+</main>
+<footer>Yupi de Cerdo · App prototipo · Usa ubicación solo con tu permiso</footer>
+<script>
+const statusEl=document.getElementById('status'), mapsEl=document.getElementById('maps');
+document.getElementById('find').addEventListener('click',()=>{
+ if(!navigator.geolocation){statusEl.textContent='Este navegador no permite obtener la ubicación. Usa la búsqueda sin ubicación.';return;}
+ statusEl.textContent='Obteniendo ubicación…';
+ navigator.geolocation.getCurrentPosition(pos=>{
+   const lat=pos.coords.latitude, lon=pos.coords.longitude;
+   const url=`https://www.google.com/maps/search/mec%C3%A1nico/@${lat},${lon},14z`;
+   mapsEl.href=url;
+   statusEl.textContent='Ubicación obtenida. Abriendo los mecánicos cercanos en Maps…';
+   window.open(url,'_blank','noopener');
+ },err=>{
+   statusEl.textContent=err.code===1?'No diste permiso de ubicación. Puedes buscar sin compartirla.':'No se pudo obtener la ubicación. Revisa el GPS e inténtalo de nuevo.';
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+</script>
+</body></html>
